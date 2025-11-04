@@ -1,0 +1,41 @@
+import java.io.*;
+import java.util.*;
+import java.util.stream.Collectors;
+
+public class main {
+    public static void main(String[] args) throws IOException {
+        BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
+        BufferedWriter bw = new BufferedWriter(new OutputStreamWriter(System.out));
+        ArrayList<String> alist = new ArrayList<>(); //배열 리스트 생성
+        LinkedList<String> llist = new LinkedList<>();
+        Vector<String> vt = new Vector();
+
+        bw.write("입력: ");
+        bw.flush();
+        String input = br.readLine();
+        String[] parts = input.split(":");
+
+        ArrayList<String> Alist = Arrays.stream(parts[0].split(","))
+                .map(String::trim)
+                .sorted()
+                .collect(Collectors.toCollection(ArrayList::new));
+
+
+        LinkedList<String> Llist = Arrays.stream(parts[1].split(",")) // , 단위로 짤라서 배열 만듦 근데 솔직히 왜 해야하는지 모르겠음. 조건은 :단위인데
+                .map(String::trim) //양쪽 공백제거
+                .sorted()// 스트림 내 문자열 오름차순 정렬
+                .collect(Collectors.toCollection(LinkedList::new)); //스트림의 요소 다시 모으기
+
+        Vector<String> Vt = Arrays.stream(parts[2].split(","))
+                .map(String::trim)
+                .sorted()
+                .collect(Collectors.toCollection(Vector::new));
+
+        bw.write("ArrayList: " + Alist + "\n");
+        bw.write("LikedList: " + Llist+"\n");
+        bw.write("Vector: " + Vt+"\n");
+        bw.flush();
+        bw.close();
+
+    }
+}
